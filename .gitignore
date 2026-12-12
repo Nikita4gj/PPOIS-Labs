@@ -2,7 +2,6 @@
 build/
 build-*/
 bin/
-lib/
 
 # Объектники и бинарники
 *.o
@@ -33,6 +32,8 @@ CMakeFiles/
 cmake_install.cmake
 CTestTestfile.cmake
 _deps/
+compile_commands.json
+CMakeUserPresets.json
 
 # отдельные оркестраторные Makefiles
 Makefile

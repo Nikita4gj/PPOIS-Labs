@@ -1,0 +1,10 @@
+# Исходники LIEF и gtest из build/ попадают в compile_commands.json вместе с нашими
+# (у LIEF больше 1400 записей), и фоновый индекс разбирал бы каждую. Их заголовки
+# всё равно индексируются, когда их подключает наш код, поэтому переходы к LIEF работают.
+If:
+  PathMatch: build/.*
+Index:
+  Background: Skip
+---
+CompileFlags:
+  Remove: [-fmodules-ts, -fmodule-mapper=*, -fdeps-format=*, -Werror]
