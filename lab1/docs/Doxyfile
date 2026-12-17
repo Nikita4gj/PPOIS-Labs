@@ -1,0 +1,23 @@
+# Запуск из папки lab1: cmake --build --preset docs
+# Результат: build/docs/html/index.html
+
+PROJECT_NAME           = "ППОИС, лабораторная №1"
+PROJECT_BRIEF          = "Вектор в трёхмерном пространстве и многочлен от одной переменной"
+OUTPUT_DIRECTORY       = build/docs
+OUTPUT_LANGUAGE        = Russian
+
+INPUT                  = README.md src/lib
+FILE_PATTERNS          = *.cppm *.md
+RECURSIVE              = YES
+USE_MDFILE_AS_MAINPAGE = README.md
+
+# Doxygen не знает расширения .cppm и комментариев //*: первое объявляем как C++,
+# второе фильтр превращает в //!
+EXTENSION_MAPPING      = cppm=C++
+FILTER_PATTERNS        = *.cppm="sed -E -f docs/doxygen-filter.sed"
+
+QT_AUTOBRIEF           = YES
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+GENERATE_LATEX         = NO
+QUIET                  = YES
