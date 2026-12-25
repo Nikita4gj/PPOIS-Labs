@@ -1,5 +1,6 @@
 module;
 
+#include <string_view>
 #include <cstddef>
 #include <ostream>
 #include <string>
@@ -17,7 +18,7 @@ namespace lab1::cli {
         //* Больше этой степени меню не предлагает: вывод такого многочлена уже не прочитать
         constexpr int MAX_POWER = 1000;
 
-        const std::string POLYNOMIAL_QUESTION = "Многочлен, например 2x^2 - x + 5";
+        constexpr std::string_view POLYNOMIAL_QUESTION = "Многочлен, например 2x^2 - x + 5";
 
         void print_polynomial(std::ostream& out, const std::string& name, const Polynomial& polynomial)
         {
