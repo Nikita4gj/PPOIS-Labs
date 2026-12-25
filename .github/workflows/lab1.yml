@@ -4,6 +4,7 @@ on:
   push:
     branches: [ main ]
     paths: [ 'lab1/**', '!lab1/docs/**', '!**.md', '.github/workflows/lab1.yml' ]
+    tags: [ 'lab1-v*' ]
   pull_request:
     branches: [ main ]
     paths: [ 'lab1/**', '!lab1/docs/**', '!**.md', '.github/workflows/lab1.yml' ]
@@ -76,3 +77,50 @@ jobs:
           name: coverage-summary
           path: lab1/build/**/coverage/coverage_summary.json
           if-no-files-found: error
+
+  clang-tidy:
+    runs-on: ubuntu-24.04
+    container: fedora:44
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install dependencies
+        run: |
+          dnf install -y --setopt=install_weak_deps=False \
+            clang clang-tools-extra cmake ninja-build git
+
+      - name: "Run clang-tidy"
+        run: |
+          cmake -S . -B build/tidy -G Ninja -DCMAKE_BUILD_TYPE=Debug
+          cmake --build build/tidy --target domain main
+          run-clang-tidy -p build/tidy -quiet '/lab1/(src|cli)/'
+        env:
+          CC: clang
+          CXX: clang++
+  release:
+    runs-on: ubuntu-24.04
+    container: fedora:44
+    timeout-minutes: 15
+    if: startsWith(github.ref, 'refs/tagsв/lab1-v')
+    needs: [ linux, clang-tidy ]
+    permissions: { contents: write }
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install dependencies
+        run: |
+          dnf install -y --setopt=install_weak_deps=False \
+            gcc-c++ glibc-static libstdc++-static cmake ninja-build git gh
+
+      - name: "Create release"
+        run: |
+          cmake --preset default -DCMAKE_EXE_LINKER_FLAGS=-static
+          cmake --build --preset release --target main
+          strip build/default/bin/Release/main
+          cp build/default/bin/Release/main lab1-linux-x86_64
+          gh release create "$GITHUB_REF_NAME" lab1-linux-x86_64 --repo "$GITHUB_REPOSITORY" --generate-notes
+        env: 
+          GH_TOKEN: ${{ github.token }}
