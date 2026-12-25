@@ -1,5 +1,6 @@
 module;
 
+#include <string_view>
 #include <exception>
 #include <cstddef>
 #include <istream>
@@ -18,7 +19,7 @@ namespace lab1::cli {
         return out_;
     }
 
-    std::string Console::read_line(const std::string& question)
+    std::string Console::read_line(std::string_view question)
     {
         out_ << question << ": " << std::flush;
 
@@ -30,7 +31,7 @@ namespace lab1::cli {
         return line;
     }
 
-    int Console::read_int(const std::string& question, int min, int max)
+    int Console::read_int(std::string_view question, int min, int max)
     {
         while(true)
         {

@@ -26,7 +26,7 @@ namespace lab1::polynomial {
         //* Единица перед x не пишется, степень 1 тоже: x^2, 3x, 5
         std::string format_term(Polynomial::coeff_t magnitude, std::size_t power)
         {
-            const std::string number = magnitude == 1 && power > 0 ? "" : std::format("{}", magnitude);
+            std::string number = magnitude == 1 && power > 0 ? "" : std::format("{}", magnitude);
 
             if(power == 0)
                 return number;

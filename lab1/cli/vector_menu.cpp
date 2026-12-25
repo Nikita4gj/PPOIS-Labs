@@ -1,5 +1,6 @@
 module;
 
+#include <string_view>
 #include <ostream>
 #include <string>
 #include <vector>
@@ -13,7 +14,7 @@ namespace lab1::cli {
     namespace {
         using lab1::vector::Vector;
 
-        const std::string VECTOR_QUESTION = "Вектор, конец (x, y, z) или начало и конец (x, y, z) (x, y, z)";
+        constexpr std::string_view VECTOR_QUESTION = "Вектор, конец (x, y, z) или начало и конец (x, y, z) (x, y, z)";
 
         void print_vector(std::ostream& out, const std::string& name, const Vector& vector)
         {

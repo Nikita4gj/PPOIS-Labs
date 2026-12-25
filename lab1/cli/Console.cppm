@@ -1,5 +1,6 @@
 module;
 
+#include <string_view>
 #include <functional>
 #include <stdexcept>
 #include <istream>
@@ -38,12 +39,12 @@ export namespace lab1::cli {
 
             //* Методы
 
-            std::string read_line(const std::string& question);
-            int         read_int (const std::string& question, int min, int max);
+            std::string read_line(std::string_view question);
+            int         read_int (std::string_view question, int min, int max);
 
             //* Читает значение через его operator>> и переспрашивает, пока строка не разберётся целиком
             template <typename Value>
-            Value read_value(const std::string& question)
+            Value read_value(std::string_view question)
             {
                 while(true)
                 {
