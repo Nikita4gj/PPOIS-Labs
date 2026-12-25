@@ -1,0 +1,78 @@
+name: lab2
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'lab2/**', '!lab2/docs/**', '!**.md', '.github/workflows/lab2.yml' ]
+  pull_request:
+    branches: [ main ]
+    paths: [ 'lab2/**', '!lab2/docs/**', '!**.md', '.github/workflows/lab2.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+    working-directory: lab2
+
+jobs:
+  linux:
+    name: Linux / ${{ matrix.config }} / ${{ matrix.compiler }}
+    runs-on: ubuntu-24.04
+    container: fedora:44
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [ debug, release, asan, coverage ]
+        compiler: [ g++ ]
+        c_compiler: [ gcc ]
+        include:
+          - config: asan
+            compiler: clang++
+            c_compiler: clang
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      # libasan, libubsan: рантайм санитайзеров для gcc, compiler-rt: для clang
+      - name: Install dependencies
+        run: |
+          dnf install -y --setopt=install_weak_deps=False \
+            gcc-c++ libasan libubsan clang compiler-rt cmake ninja-build git gcovr ccache
+
+      - name: ccache
+        uses: hendrikmuhs/ccache-action@f09c25b45002a07be2955cbe52e8cee55643f89d # v1.2.24
+        with:
+          key: lab2-${{ matrix.config }}-${{ matrix.compiler }}
+
+      - name: Run workflow
+        id: run
+        env:
+          CC: ${{ matrix.c_compiler }}
+          CXX: ${{ matrix.compiler }}
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+        run: cmake --workflow --preset ${{ matrix.config }}
+
+      - name: Upload CTest logs
+        if: failure() && steps.run.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctest-log-${{ matrix.config }}-${{ matrix.compiler }}
+          path: lab2/build/**/Testing/Temporary/LastTest.log
+          if-no-files-found: ignore
+
+      - name: Upload coverage summary
+        if: matrix.config == 'coverage' && !cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-summary
+          path: lab2/build/**/coverage/coverage_summary.json
+          if-no-files-found: error
