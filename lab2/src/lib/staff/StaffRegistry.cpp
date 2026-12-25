@@ -51,6 +51,7 @@ namespace lab2::staff {
         find(id).ensure_can_leave();
 
         //* Копия: id мог быть ссылкой на поле того самого сотрудника, которого сейчас удалят
+        //* NOLINTNEXTLINE(performance-unnecessary-copy-initialization): без копии здесь было бы чтение удалённой памяти
         const std::string fired_id    = id;
         const auto        is_fired_id = [&fired_id](const auto& employee) noexcept { return employee->id() == fired_id; };
 
@@ -62,6 +63,7 @@ namespace lab2::staff {
     std::vector<Employee*> StaffRegistry::all() const
     {
         std::vector<Employee*> employees;
+        employees.reserve(managers_.size() + storekeepers_.size() + drivers_.size());
 
         for(const auto& manager : managers_)
             employees.push_back(manager.get());

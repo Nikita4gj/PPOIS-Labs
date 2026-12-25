@@ -181,6 +181,7 @@ namespace lab2::sales {
     std::vector<const catalog::Drug*> Order::drugs() const
     {
         std::vector<const catalog::Drug*> result;
+        result.reserve(items_.size());
 
         for(const OrderItem& item : items_)
             result.push_back(&item.drug());
