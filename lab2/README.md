@@ -21,6 +21,13 @@ cmake --workflow --preset debug       # настроить, собрать, пр
 | `coverage` | тесты и отчёт о покрытии, порог 90% строк в каждом файле |
 | `asan-coverage` | оба последних подряд |
 
+Документация по классам собирается Doxygen и открывается из `build/docs/html/index.html`:
+
+```bash
+cmake --preset default
+cmake --build --preset docs
+```
+
 ```bash
 cmake --workflow --preset coverage                 # таблица покрытия в конце вывода
 ctest --preset debug -R WarehouseReserve           # часть тестов по имени

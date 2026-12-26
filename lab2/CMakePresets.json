@@ -40,6 +40,11 @@
             "name": "coverage-report",
             "inherits": "coverage",
             "targets": [ "coverage-report" ]
+        },
+        {
+            "name": "docs",
+            "inherits": "debug",
+            "targets": [ "docs" ]
         }
     ],
 
