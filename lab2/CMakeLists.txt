@@ -24,6 +24,7 @@ include(Warnings)
 include(Coverage)
 include(BuildTypes)
 include(PrintFlags)
+include(Docs)
 include(GNUInstallDirs)
 
 enable_testing()
