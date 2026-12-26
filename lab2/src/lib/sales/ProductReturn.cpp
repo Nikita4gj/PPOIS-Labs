@@ -16,12 +16,12 @@ import lab2.sales.Order;
 namespace lab2::sales {
     ProductReturn::ProductReturn(std::string number, std::string order_number, std::string sku, common::Quantity quantity,
                                  ReturnReason reason, common::Date requested)
-        : number_(std::move(number))
-        , order_number_(std::move(order_number))
-        , sku_(std::move(sku))
-        , quantity_(quantity)
-        , reason_(reason)
-        , requested_(requested)
+        : number_(std::move(number)),
+          order_number_(std::move(order_number)),
+          sku_(std::move(sku)),
+          quantity_(quantity),
+          reason_(reason),
+          requested_(requested)
     {
         errors::require(!number_.empty() && !order_number_.empty() && !sku_.empty(), "В заявке нужны номер, заказ и препарат");
         errors::require(!quantity.is_zero(), "Нельзя вернуть ноль упаковок");

@@ -39,11 +39,11 @@ namespace lab2::catalog {
     }
 
     Drug::Drug(std::string sku, std::string name, ActiveSubstance substance, DosageForm form, Manufacturer manufacturer)
-        : sku_(std::move(sku))
-        , name_(std::move(name))
-        , substance_(std::move(substance))
-        , form_(form)
-        , manufacturer_(std::move(manufacturer))
+        : sku_(std::move(sku)),
+          name_(std::move(name)),
+          substance_(std::move(substance)),
+          form_(form),
+          manufacturer_(std::move(manufacturer))
     {
         errors::require(!sku_.empty() && !name_.empty(), "У препарата должны быть артикул и название");
     }
@@ -75,8 +75,8 @@ namespace lab2::catalog {
 
     OverTheCounterDrug::OverTheCounterDrug(std::string sku, std::string name, ActiveSubstance substance, DosageForm form,
                                            Manufacturer manufacturer, int min_age)
-        : Drug(std::move(sku), std::move(name), std::move(substance), form, std::move(manufacturer))
-        , min_age_(min_age)
+        : Drug(std::move(sku), std::move(name), std::move(substance), form, std::move(manufacturer)),
+          min_age_(min_age)
     {
         errors::require(min_age >= 0, "Возраст не может быть отрицательным");
     }
@@ -103,9 +103,9 @@ namespace lab2::catalog {
 
     PrescriptionDrug::PrescriptionDrug(std::string sku, std::string name, ActiveSubstance substance, DosageForm form,
                                        Manufacturer manufacturer, int recipe_valid_days, int packs_per_recipe)
-        : Drug(std::move(sku), std::move(name), std::move(substance), form, std::move(manufacturer))
-        , recipe_valid_days_(recipe_valid_days)
-        , packs_per_recipe_(packs_per_recipe)
+        : Drug(std::move(sku), std::move(name), std::move(substance), form, std::move(manufacturer)),
+          recipe_valid_days_(recipe_valid_days),
+          packs_per_recipe_(packs_per_recipe)
     {
         errors::require(recipe_valid_days > 0, "Рецепт должен действовать хотя бы один день");
         errors::require(packs_per_recipe > 0, "По рецепту должна отпускаться хотя бы одна упаковка");
@@ -140,9 +140,9 @@ namespace lab2::catalog {
 
     ControlledDrug::ControlledDrug(std::string sku, std::string name, ActiveSubstance substance, DosageForm form,
                                    Manufacturer manufacturer, std::string control_list, common::Quantity max_packs_per_order)
-        : Drug(std::move(sku), std::move(name), std::move(substance), form, std::move(manufacturer))
-        , control_list_(std::move(control_list))
-        , max_packs_per_order_(max_packs_per_order)
+        : Drug(std::move(sku), std::move(name), std::move(substance), form, std::move(manufacturer)),
+          control_list_(std::move(control_list)),
+          max_packs_per_order_(max_packs_per_order)
     {
         errors::require(!control_list_.empty(), "Нужно указать список строгого учёта");
         errors::require(!max_packs_per_order.is_zero(), "Предел на заказ должен быть больше нуля");

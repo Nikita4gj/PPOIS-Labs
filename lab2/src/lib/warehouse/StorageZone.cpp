@@ -25,9 +25,9 @@ namespace lab2::warehouse {
     }
 
     StorageZone::StorageZone(std::string code, common::Quantity capacity, double min_celsius, double max_celsius)
-        : code_(std::move(code))
-        , capacity_(capacity)
-        , log_(min_celsius, max_celsius)
+        : code_(std::move(code)),
+          capacity_(capacity),
+          log_(min_celsius, max_celsius)
     {
         errors::require(!code_.empty(), "У зоны склада должен быть код");
         errors::require(!capacity.is_zero(), "Вместимость зоны должна быть больше нуля");
@@ -119,8 +119,8 @@ namespace lab2::warehouse {
     }
 
     RoomZone::RoomZone(std::string code, common::Quantity capacity, int max_humidity_percent)
-        : StorageZone(std::move(code), capacity, ROOM_MIN_CELSIUS, ROOM_MAX_CELSIUS)
-        , max_humidity_percent_(max_humidity_percent)
+        : StorageZone(std::move(code), capacity, ROOM_MIN_CELSIUS, ROOM_MAX_CELSIUS),
+          max_humidity_percent_(max_humidity_percent)
     {
         errors::require(common::is_percent(max_humidity_percent), "Влажность должна быть от 0 до 100 процентов");
     }
@@ -143,8 +143,8 @@ namespace lab2::warehouse {
     }
 
     ColdZone::ColdZone(std::string code, common::Quantity capacity, int max_violations)
-        : StorageZone(std::move(code), capacity, COLD_MIN_CELSIUS, COLD_MAX_CELSIUS)
-        , max_violations_(max_violations)
+        : StorageZone(std::move(code), capacity, COLD_MIN_CELSIUS, COLD_MAX_CELSIUS),
+          max_violations_(max_violations)
     {
         errors::require(max_violations >= 0, "Допустимое число нарушений не может быть отрицательным");
     }

@@ -10,8 +10,8 @@ import lab2.common.Money;
 
 namespace lab2::staff {
     Payroll::Payroll(int income_tax_percent, int pension_percent)
-        : income_tax_percent_(income_tax_percent)
-        , pension_percent_(pension_percent)
+        : income_tax_percent_(income_tax_percent),
+          pension_percent_(pension_percent)
     {
         errors::require(income_tax_percent >= 0 && pension_percent >= 0, "Ставка удержания не может быть отрицательной");
         errors::require(common::is_percent(income_tax_percent + pension_percent), "Удержания не могут превышать зарплату");

@@ -22,8 +22,8 @@ import lab2.sales.Order;
 
 namespace lab2::sales {
     OrderDesk::OrderDesk(PriceList prices)
-        : prices_(std::move(prices))
-        , order_numbers_("ЗК")
+        : prices_(std::move(prices)),
+          order_numbers_("ЗК")
     {}
 
     void OrderDesk::add_discount(std::unique_ptr<Discount> discount)

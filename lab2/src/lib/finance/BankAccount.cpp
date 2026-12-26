@@ -11,8 +11,8 @@ import lab2.common.Money;
 
 namespace lab2::finance {
     BankAccount::BankAccount(std::string number, common::Money initial_balance)
-        : number_(std::move(number))
-        , balance_(initial_balance)
+        : number_(std::move(number)),
+          balance_(initial_balance)
     {
         errors::require(!number_.empty(), "У банковского счёта должен быть номер");
         errors::require(initial_balance >= common::Money(), "Начальный баланс не может быть отрицательным");

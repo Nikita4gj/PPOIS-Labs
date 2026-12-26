@@ -13,9 +13,9 @@ import lab2.common.Date;
 
 namespace lab2::quality {
     License::License(std::string number, catalog::LicenseKind kind, common::DatePeriod validity)
-        : number_(std::move(number))
-        , kind_(kind)
-        , validity_(validity)
+        : number_(std::move(number)),
+          kind_(kind),
+          validity_(validity)
     {
         errors::require(!number_.empty(), "У лицензии должен быть номер");
     }

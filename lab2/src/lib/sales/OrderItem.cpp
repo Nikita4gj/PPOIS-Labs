@@ -11,9 +11,9 @@ import lab2.common.Money;
 
 namespace lab2::sales {
     OrderItem::OrderItem(const catalog::Drug& drug, common::Quantity quantity, common::Money unit_price)
-        : drug_(&drug)
-        , quantity_(quantity)
-        , unit_price_(unit_price)
+        : drug_(&drug),
+          quantity_(quantity),
+          unit_price_(unit_price)
     {
         errors::require(!quantity.is_zero(), "В позиции заказа должна быть хотя бы одна упаковка");
         errors::require(unit_price.is_positive(), "Цена должна быть больше нуля");

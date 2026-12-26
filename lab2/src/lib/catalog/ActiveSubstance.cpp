@@ -10,8 +10,8 @@ import lab2.errors.Errors;
 
 namespace lab2::catalog {
     ActiveSubstance::ActiveSubstance(std::string international_name, int dose_mg)
-        : international_name_(std::move(international_name))
-        , dose_mg_(dose_mg)
+        : international_name_(std::move(international_name)),
+          dose_mg_(dose_mg)
     {
         errors::require(!international_name_.empty(), "У действующего вещества должно быть название");
         errors::require(dose_mg > 0, "Дозировка должна быть положительной");

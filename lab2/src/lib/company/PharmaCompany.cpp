@@ -36,12 +36,12 @@ import lab2.sales.Order;
 namespace lab2::company {
     PharmaCompany::PharmaCompany(std::string name, warehouse::Warehouse warehouse, finance::Accounting accounting,
                                  staff::Payroll payroll, sales::PriceList prices)
-        : name_(std::move(name))
-        , warehouse_(std::move(warehouse))
-        , sales_(std::move(prices))
-        , accounting_(std::move(accounting))
-        , payroll_(payroll)
-        , return_numbers_("ВЗ")
+        : name_(std::move(name)),
+          warehouse_(std::move(warehouse)),
+          sales_(std::move(prices)),
+          accounting_(std::move(accounting)),
+          payroll_(payroll),
+          return_numbers_("ВЗ")
     {
         errors::require(!name_.empty(), "У компании должно быть название");
     }

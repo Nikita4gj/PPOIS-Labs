@@ -22,10 +22,10 @@ namespace lab2::staff {
     }
 
     Employee::Employee(std::string id, std::string full_name, common::Date hired, common::Money base_salary)
-        : id_(std::move(id))
-        , full_name_(std::move(full_name))
-        , hired_(hired)
-        , base_salary_(base_salary)
+        : id_(std::move(id)),
+          full_name_(std::move(full_name)),
+          hired_(hired),
+          base_salary_(base_salary)
     {
         errors::require(!id_.empty() && !full_name_.empty(), "У сотрудника должны быть табельный номер и имя");
         errors::require(base_salary.is_positive(), "Оклад должен быть больше нуля");
@@ -54,8 +54,8 @@ namespace lab2::staff {
     }
 
     Manager::Manager(std::string id, std::string full_name, common::Date hired, common::Money base_salary, int commission_percent)
-        : Employee(std::move(id), std::move(full_name), hired, base_salary)
-        , commission_percent_(commission_percent)
+        : Employee(std::move(id), std::move(full_name), hired, base_salary),
+          commission_percent_(commission_percent)
     {
         errors::require(common::is_percent(commission_percent), "Процент с продаж должен быть от 0 до 100");
     }
@@ -132,8 +132,8 @@ namespace lab2::staff {
     }
 
     Driver::Driver(std::string id, std::string full_name, common::Date hired, common::Money base_salary, common::Date license_valid_until)
-        : Employee(std::move(id), std::move(full_name), hired, base_salary)
-        , license_valid_until_(license_valid_until)
+        : Employee(std::move(id), std::move(full_name), hired, base_salary),
+          license_valid_until_(license_valid_until)
     {}
 
     std::string Driver::position() const

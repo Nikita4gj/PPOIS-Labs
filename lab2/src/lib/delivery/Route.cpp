@@ -15,9 +15,9 @@ namespace lab2::delivery {
     }
 
     Route::Route(common::Address from, common::Address to, int distance_km)
-        : from_(std::move(from))
-        , to_(std::move(to))
-        , distance_km_(distance_km)
+        : from_(std::move(from)),
+          to_(std::move(to)),
+          distance_km_(distance_km)
     {
         errors::require(distance_km > 0, "Длина маршрута должна быть больше нуля");
     }

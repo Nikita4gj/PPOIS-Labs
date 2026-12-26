@@ -49,9 +49,9 @@ namespace lab2::common {
     }
 
     ContactInfo::ContactInfo(std::string person, std::string phone, std::string email)
-        : person_(std::move(person))
-        , phone_(std::move(phone))
-        , email_(std::move(email))
+        : person_(std::move(person)),
+          phone_(std::move(phone)),
+          email_(std::move(email))
     {
         errors::require(!person_.empty(), "Нужно указать контактное лицо");
         errors::require(is_valid_phone(phone_), "Телефон должен начинаться с + и содержать от 7 до 15 цифр");
