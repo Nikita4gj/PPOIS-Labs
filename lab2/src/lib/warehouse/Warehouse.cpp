@@ -23,8 +23,8 @@ import lab2.common.Date;
 
 namespace lab2::warehouse {
     Warehouse::Warehouse(std::string name, common::Address address)
-        : name_(std::move(name))
-        , address_(std::move(address))
+        : name_(std::move(name)),
+          address_(std::move(address))
     {
         errors::require(!name_.empty(), "У склада должно быть название");
     }

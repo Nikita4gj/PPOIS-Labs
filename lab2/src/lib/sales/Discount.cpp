@@ -21,9 +21,9 @@ namespace lab2::sales {
     }
 
     VolumeDiscount::VolumeDiscount(std::string name, common::Quantity threshold, int percent)
-        : Discount(std::move(name))
-        , threshold_(threshold)
-        , percent_(percent)
+        : Discount(std::move(name)),
+          threshold_(threshold),
+          percent_(percent)
     {
         errors::require(common::is_percent(percent), "Скидка должна быть от 0 до 100 процентов");
     }
@@ -34,8 +34,8 @@ namespace lab2::sales {
     }
 
     ContractDiscount::ContractDiscount(std::string name, int max_percent)
-        : Discount(std::move(name))
-        , max_percent_(max_percent)
+        : Discount(std::move(name)),
+          max_percent_(max_percent)
     {
         errors::require(common::is_percent(max_percent), "Предел скидки должен быть от 0 до 100 процентов");
     }

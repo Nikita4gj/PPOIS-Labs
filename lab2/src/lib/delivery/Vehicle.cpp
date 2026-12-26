@@ -22,8 +22,8 @@ namespace lab2::delivery {
     }
 
     Vehicle::Vehicle(std::string plate_number, common::Quantity capacity)
-        : plate_number_(std::move(plate_number))
-        , capacity_(capacity)
+        : plate_number_(std::move(plate_number)),
+          capacity_(capacity)
     {
         errors::require(!plate_number_.empty(), "У машины должен быть номер");
         errors::require(!capacity.is_zero(), "Вместимость машины должна быть больше нуля");
@@ -81,8 +81,8 @@ namespace lab2::delivery {
     }
 
     Van::Van(std::string plate_number, common::Quantity capacity, bool has_safe_box)
-        : Vehicle(std::move(plate_number), capacity)
-        , has_safe_box_(has_safe_box)
+        : Vehicle(std::move(plate_number), capacity),
+          has_safe_box_(has_safe_box)
     {}
 
     bool Van::can_carry(const catalog::Drug& drug) const noexcept
@@ -101,8 +101,8 @@ namespace lab2::delivery {
     }
 
     RefrigeratedTruck::RefrigeratedTruck(std::string plate_number, common::Quantity capacity, double cabin_celsius)
-        : Vehicle(std::move(plate_number), capacity)
-        , cabin_celsius_(cabin_celsius)
+        : Vehicle(std::move(plate_number), capacity),
+          cabin_celsius_(cabin_celsius)
     {}
 
     bool RefrigeratedTruck::can_carry(const catalog::Drug& drug) const noexcept

@@ -61,9 +61,9 @@ namespace lab2::sales {
     }
 
     Order::Order(std::string number, clients::Client& client, common::Date created)
-        : number_(std::move(number))
-        , client_(&client)
-        , created_(created)
+        : number_(std::move(number)),
+          client_(&client),
+          created_(created)
     {
         errors::require(!number_.empty(), "У заказа должен быть номер");
     }

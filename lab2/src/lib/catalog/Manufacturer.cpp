@@ -11,10 +11,10 @@ import lab2.common.Date;
 
 namespace lab2::catalog {
     Manufacturer::Manufacturer(std::string name, std::string country, common::ContactInfo contacts, common::Date gmp_valid_until)
-        : name_(std::move(name))
-        , country_(std::move(country))
-        , contacts_(std::move(contacts))
-        , gmp_valid_until_(gmp_valid_until)
+        : name_(std::move(name)),
+          country_(std::move(country)),
+          contacts_(std::move(contacts)),
+          gmp_valid_until_(gmp_valid_until)
     {
         errors::require(!name_.empty() && !country_.empty(), "У производителя должны быть название и страна");
     }

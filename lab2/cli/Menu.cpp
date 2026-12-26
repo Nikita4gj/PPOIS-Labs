@@ -44,10 +44,10 @@ namespace lab2::cli {
     }
 
     Menu::Menu(std::istream& in, std::ostream& out, company::PharmaCompany& company, common::Date today)
-        : out_(out)
-        , company_(company)
-        , reader_(in, out)
-        , today_(today)
+        : out_(out),
+          company_(company),
+          reader_(in, out),
+          today_(today)
     {
         commands_.push_back({ .title = "Выход", .action = {} });
 

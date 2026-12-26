@@ -18,10 +18,10 @@ namespace lab2::finance {
     }
 
     Payment::Payment(std::string number, common::Money amount, PaymentMethod method, common::Date paid_on)
-        : number_(std::move(number))
-        , amount_(amount)
-        , method_(method)
-        , paid_on_(paid_on)
+        : number_(std::move(number)),
+          amount_(amount),
+          method_(method),
+          paid_on_(paid_on)
     {
         errors::require(!number_.empty(), "У платежа должен быть номер");
 

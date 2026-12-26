@@ -8,8 +8,8 @@ import lab2.errors.Errors;
 
 namespace lab2::warehouse {
     TemperatureLog::TemperatureLog(double min_celsius, double max_celsius)
-        : min_celsius_(min_celsius)
-        , max_celsius_(max_celsius)
+        : min_celsius_(min_celsius),
+          max_celsius_(max_celsius)
     {
         errors::require(min_celsius < max_celsius, "Нижняя граница температуры должна быть меньше верхней");
     }

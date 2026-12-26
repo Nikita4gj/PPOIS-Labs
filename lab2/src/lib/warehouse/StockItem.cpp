@@ -10,8 +10,8 @@ import lab2.quality.Batch;
 
 namespace lab2::warehouse {
     StockItem::StockItem(quality::Batch batch, common::Quantity on_hand)
-        : batch_(std::move(batch))
-        , on_hand_(on_hand)
+        : batch_(std::move(batch)),
+          on_hand_(on_hand)
     {}
 
     common::Quantity StockItem::available() const

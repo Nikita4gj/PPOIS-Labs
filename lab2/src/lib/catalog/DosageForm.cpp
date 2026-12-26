@@ -20,10 +20,10 @@ namespace lab2::catalog {
     }
 
     DosageForm::DosageForm(FormKind kind, int units_per_pack, double min_celsius, double max_celsius)
-        : kind_(kind)
-        , units_per_pack_(units_per_pack)
-        , min_celsius_(min_celsius)
-        , max_celsius_(max_celsius)
+        : kind_(kind),
+          units_per_pack_(units_per_pack),
+          min_celsius_(min_celsius),
+          max_celsius_(max_celsius)
     {
         errors::require(units_per_pack > 0, "В упаковке должна быть хотя бы одна единица");
         errors::require(min_celsius < max_celsius, "Нижняя граница температуры должна быть меньше верхней");

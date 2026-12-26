@@ -5,8 +5,8 @@ import lab2.common.Money;
 
 namespace lab2::finance {
     TaxCalculator::TaxCalculator(int vat_percent, int profit_tax_percent)
-        : vat_percent_(vat_percent)
-        , profit_tax_percent_(profit_tax_percent)
+        : vat_percent_(vat_percent),
+          profit_tax_percent_(profit_tax_percent)
     {
         errors::require(common::is_percent(vat_percent), "Ставка НДС должна быть от 0 до 100 процентов");
         errors::require(common::is_percent(profit_tax_percent), "Ставка налога должна быть от 0 до 100 процентов");

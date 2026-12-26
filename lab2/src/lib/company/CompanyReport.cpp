@@ -20,17 +20,17 @@ namespace lab2::company {
 
     CompanyReport::CompanyReport(common::Date date, const sales::OrderDesk& sales, const finance::Accounting& accounting,
                                  const warehouse::Warehouse& warehouse)
-        : date_(date)
-        , income_(accounting.income())
-        , expenses_(accounting.expenses())
-        , profit_(accounting.profit())
-        , profit_tax_(accounting.profit_tax())
-        , receivable_(accounting.receivable())
-        , stock_value_(warehouse.stock_value())
-        , closed_orders_(sales.count_with_status(sales::OrderStatus::closed))
-        , orders_in_work_(sales.count_in_work())
-        , overdue_invoices_(accounting.overdue_count(date))
-        , expiring_batches_(warehouse.expiring_batches(date, EXPIRING_SOON_DAYS))
+        : date_(date),
+          income_(accounting.income()),
+          expenses_(accounting.expenses()),
+          profit_(accounting.profit()),
+          profit_tax_(accounting.profit_tax()),
+          receivable_(accounting.receivable()),
+          stock_value_(warehouse.stock_value()),
+          closed_orders_(sales.count_with_status(sales::OrderStatus::closed)),
+          orders_in_work_(sales.count_in_work()),
+          overdue_invoices_(accounting.overdue_count(date)),
+          expiring_batches_(warehouse.expiring_batches(date, EXPIRING_SOON_DAYS))
     {}
 
     common::Money CompanyReport::net_profit() const

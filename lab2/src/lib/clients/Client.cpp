@@ -30,11 +30,11 @@ namespace lab2::clients {
     }
 
     Client::Client(std::string id, std::string name, common::Address address, common::ContactInfo contacts, common::Money credit_limit)
-        : id_(std::move(id))
-        , name_(std::move(name))
-        , address_(std::move(address))
-        , contacts_(std::move(contacts))
-        , credit_(credit_limit)
+        : id_(std::move(id)),
+          name_(std::move(name)),
+          address_(std::move(address)),
+          contacts_(std::move(contacts)),
+          credit_(credit_limit)
     {
         errors::require(!id_.empty() && !name_.empty(), "У клиента должны быть код и название");
     }
@@ -141,9 +141,9 @@ namespace lab2::clients {
 
     HospitalClient::HospitalClient(std::string id, std::string name, common::Address address, common::ContactInfo contacts,
                                    common::Money credit_limit, int beds_count, bool is_state_funded)
-        : Client(std::move(id), std::move(name), std::move(address), std::move(contacts), credit_limit)
-        , beds_count_(beds_count)
-        , is_state_funded_(is_state_funded)
+        : Client(std::move(id), std::move(name), std::move(address), std::move(contacts), credit_limit),
+          beds_count_(beds_count),
+          is_state_funded_(is_state_funded)
     {
         errors::require(beds_count > 0, "В больнице должна быть хотя бы одна койка");
     }
@@ -169,8 +169,8 @@ namespace lab2::clients {
 
     WholesalerClient::WholesalerClient(std::string id, std::string name, common::Address address, common::ContactInfo contacts,
                                        common::Money credit_limit, common::Money min_order_total)
-        : Client(std::move(id), std::move(name), std::move(address), std::move(contacts), credit_limit)
-        , min_order_total_(min_order_total)
+        : Client(std::move(id), std::move(name), std::move(address), std::move(contacts), credit_limit),
+          min_order_total_(min_order_total)
     {
         errors::require(min_order_total.is_positive(), "Минимальная сумма заказа должна быть больше нуля");
     }

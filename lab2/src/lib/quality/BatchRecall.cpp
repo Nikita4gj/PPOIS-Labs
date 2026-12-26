@@ -29,11 +29,11 @@ namespace lab2::quality {
 
     BatchRecall::BatchRecall(std::string batch_number, std::string reason, RecallSeverity severity,
                              common::Date announced, common::Quantity sold)
-        : batch_number_(std::move(batch_number))
-        , reason_(std::move(reason))
-        , severity_(severity)
-        , announced_(announced)
-        , sold_(sold)
+        : batch_number_(std::move(batch_number)),
+          reason_(std::move(reason)),
+          severity_(severity),
+          announced_(announced),
+          sold_(sold)
     {
         errors::require(!batch_number_.empty() && !reason_.empty(), "Для отзыва нужны номер партии и причина");
     }

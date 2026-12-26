@@ -13,9 +13,9 @@ import lab2.common.Date;
 
 namespace lab2::clients {
     Contract::Contract(std::string number, common::DatePeriod period, int discount_percent)
-        : number_(std::move(number))
-        , period_(period)
-        , discount_percent_(discount_percent)
+        : number_(std::move(number)),
+          period_(period),
+          discount_percent_(discount_percent)
     {
         errors::require(!number_.empty(), "У договора должен быть номер");
         errors::require(common::is_percent(discount_percent), "Скидка по договору должна быть от 0 до 100 процентов");

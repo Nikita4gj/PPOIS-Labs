@@ -17,10 +17,10 @@ import lab2.common.Date;
 
 namespace lab2::delivery {
     Shipment::Shipment(std::string number, std::string order_number, Route route, std::vector<warehouse::Reservation> lots)
-        : number_(std::move(number))
-        , order_number_(std::move(order_number))
-        , route_(std::move(route))
-        , lots_(std::move(lots))
+        : number_(std::move(number)),
+          order_number_(std::move(order_number)),
+          route_(std::move(route)),
+          lots_(std::move(lots))
     {
         errors::require(!number_.empty() && !order_number_.empty(), "У отгрузки должны быть номер и номер заказа");
         errors::require(!lots_.empty(), "Нельзя отправить пустую отгрузку");

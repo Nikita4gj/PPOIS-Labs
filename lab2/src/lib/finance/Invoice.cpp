@@ -21,11 +21,11 @@ namespace lab2::finance {
     }
 
     Invoice::Invoice(std::string number, std::string order_number, common::Money amount, common::Money vat, common::Date due)
-        : number_(std::move(number))
-        , order_number_(std::move(order_number))
-        , amount_(amount)
-        , vat_(vat)
-        , due_(due)
+        : number_(std::move(number)),
+          order_number_(std::move(order_number)),
+          amount_(amount),
+          vat_(vat),
+          due_(due)
     {
         errors::require(!number_.empty() && !order_number_.empty(), "У счёта должны быть номер и номер заказа");
         errors::require(amount.is_positive() && vat < amount, "Сумма счёта должна быть больше нуля и больше НДС");

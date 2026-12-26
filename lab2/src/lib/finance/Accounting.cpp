@@ -17,11 +17,11 @@ import lab2.common.Date;
 
 namespace lab2::finance {
     Accounting::Accounting(BankAccount account, BankAccount budget_account, TaxCalculator taxes)
-        : account_(std::move(account))
-        , budget_account_(std::move(budget_account))
-        , taxes_(taxes)
-        , invoice_numbers_("СЧ")
-        , payment_numbers_("ПЛ")
+        : account_(std::move(account)),
+          budget_account_(std::move(budget_account)),
+          taxes_(taxes),
+          invoice_numbers_("СЧ"),
+          payment_numbers_("ПЛ")
     {}
 
     void Accounting::issue_invoice(const std::string& order_number, common::Money amount, common::Date due)

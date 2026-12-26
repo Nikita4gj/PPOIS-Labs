@@ -15,10 +15,10 @@ import lab2.common.Date;
 
 namespace lab2::quality {
     Batch::Batch(std::string number, const catalog::Drug& drug, common::DatePeriod shelf_life, common::Money purchase_price)
-        : number_(std::move(number))
-        , drug_(&drug)
-        , shelf_life_(shelf_life)
-        , purchase_price_(purchase_price)
+        : number_(std::move(number)),
+          drug_(&drug),
+          shelf_life_(shelf_life),
+          purchase_price_(purchase_price)
     {
         errors::require(!number_.empty(), "У партии должен быть номер");
         errors::require(purchase_price.is_positive(), "Закупочная цена должна быть больше нуля");
